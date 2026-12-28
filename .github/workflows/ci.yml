@@ -154,3 +154,51 @@ jobs:
             -o UserKnownHostsFile="$ssh_dir/known_hosts" \
             -o GlobalKnownHostsFile=/dev/null \
             deploy@155.212.246.57 "deploy:${GITHUB_SHA}"
+
+  release:
+    name: Create release
+
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+
+    needs: [ backend, frontend ]
+
+    permissions:
+      contents: write
+
+    uses: ./.github/workflows/release.yml
+
+  notify:
+    name: Telegram notification
+
+    if: always() && !cancelled() && github.event_name != 'pull_request'
+
+    needs: [ backend, frontend, deploy, release ]
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Send notification
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          BACKEND_RESULT: ${{ needs.backend.result }}
+          FRONTEND_RESULT: ${{ needs.frontend.result }}
+          DEPLOY_RESULT: ${{ needs.deploy.result }}
+          RELEASE_RESULT: ${{ needs.release.result }}
+
+        run: |
+          message=$(printf '*Outfitly CI*\nBackend: `%s`\nFrontend: `%s`\nProduction: `%s`\nRelease: `%s`\nCommit: `%s`\n[Open workflow](%s)' \
+            "$BACKEND_RESULT" \
+            "$FRONTEND_RESULT" \
+            "$DEPLOY_RESULT" \
+            "$RELEASE_RESULT" \
+            "${GITHUB_SHA:0:7}" \
+            "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID")
+
+          curl --fail --silent --show-error --max-time 30 \
+            --request POST \
+            "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=$TELEGRAM_CHAT_ID" \
+            --data-urlencode "text=$message" \
+            --data-urlencode "parse_mode=MarkdownV2" \
+            > /dev/null
