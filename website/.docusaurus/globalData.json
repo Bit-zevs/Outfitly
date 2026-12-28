@@ -1,0 +1,43 @@
+{
+  "docusaurus-plugin-content-docs": {
+    "default": {
+      "path": "/Outfitly/",
+      "versions": [
+        {
+          "name": "current",
+          "label": "Next",
+          "isLast": true,
+          "path": "/Outfitly/",
+          "mainDocId": "README",
+          "docs": [
+            {
+              "id": "architecture",
+              "path": "/Outfitly/architecture",
+              "sidebar": "docs"
+            },
+            {
+              "id": "development",
+              "path": "/Outfitly/development",
+              "sidebar": "docs"
+            },
+            {
+              "id": "README",
+              "path": "/Outfitly/",
+              "sidebar": "docs"
+            }
+          ],
+          "draftIds": [],
+          "sidebars": {
+            "docs": {
+              "link": {
+                "path": "/Outfitly/",
+                "label": "README"
+              }
+            }
+          }
+        }
+      ],
+      "breadcrumbs": true
+    }
+  }
+}
