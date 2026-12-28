@@ -85,6 +85,33 @@ jobs:
       - name: Test
         run: npm test
 
+  deploy-simulation:
+    name: Simulate deploy to ${{ matrix.target }}
+    if: github.event_name == 'pull_request'
+    needs: [ backend, frontend ]
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        target: [ dev, test, prod ]
+
+    environment: simulation-${{ matrix.target }}
+
+    steps:
+      - name: Download build artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: outfitly-build
+          path: artifacts/publish
+
+      - name: Check artifact
+        run: |
+          test -f artifacts/publish/Outfitly.Api.dll
+          test -f artifacts/publish/wwwroot/index.html
+
+      - name: Simulate deployment
+        run: echo "Simulated deployment to ${{ matrix.target }} completed"
+
   deploy:
     name: Deploy to production
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'
