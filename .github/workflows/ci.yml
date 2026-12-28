@@ -57,6 +57,13 @@ jobs:
         run: dotnet test Outfitly.sln --configuration Release --no-build --logger trx --results-directory TestResults
       - name: Publish API with frontend
         run: dotnet publish src/backend/Outfitly.Api --configuration Release --no-build --output artifacts/publish
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: outfitly-build
+          path: artifacts/publish
+          retention-days: 7
+          if-no-files-found: error
 
   frontend:
     name: Frontend
@@ -75,8 +82,6 @@ jobs:
           package-manager-cache: false
       - name: Install test dependencies
         run: npm ci
-      - name: Build
-        run: npm run build
       - name: Test
         run: npm test
 
