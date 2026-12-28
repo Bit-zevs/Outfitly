@@ -55,18 +55,18 @@ jobs:
           STYLE_RESULT: ${{ steps.style.outcome }}
           ANALYZERS_RESULT: ${{ steps.analyzers.outcome }}
         run: |
-          echo "## Code Quality" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Code style: $STYLE_RESULT" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Analyzers: $ANALYZERS_RESULT" >> "$GITHUB_STEP_SUMMARY"
+          echo "## Code Quality" > code-quality.md
+          echo "- Code style: $STYLE_RESULT" >> code-quality.md
+          echo "- Analyzers: $ANALYZERS_RESULT" >> code-quality.md
+
+          cat code-quality.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Publish Code Quality to pull request
         if: ${{ !cancelled() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
         env:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
-        run: |
-          gh pr comment "$PR_NUMBER" \
-            --body-file "$GITHUB_STEP_SUMMARY"
+        run: gh pr comment "$PR_NUMBER" --body-file code-quality.md
 
   codeql:
     name: CodeQL (${{ matrix.language }})
