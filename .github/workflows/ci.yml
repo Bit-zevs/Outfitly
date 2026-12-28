@@ -72,8 +72,11 @@ jobs:
         run: dotnet restore Outfitly.sln
       - name: Build
         run: dotnet build Outfitly.sln --configuration Release --no-restore
-      - name: Test including PostgreSQL migrations
-        run: dotnet test Outfitly.sln --configuration Release --no-build --logger trx --results-directory TestResults
+      - name: Unit tests
+        if: github.event_name != 'push' || github.ref != 'refs/heads/master'
+        run: dotnet test Outfitly.sln --configuration Release --no-build --filter "FullyQualifiedName~Outfitly.Tests.Domain|FullyQualifiedName~Outfitly.Tests.Application"
+      - name: Infrastructure and API tests
+        run: dotnet test Outfitly.sln --configuration Release --no-build --filter "FullyQualifiedName!~Outfitly.Tests.Domain&FullyQualifiedName!~Outfitly.Tests.Application"
       - name: Publish API with frontend
         run: dotnet publish src/backend/Outfitly.Api --configuration Release --no-build --output artifacts/publish
       - name: Upload build artifact
