@@ -1,9 +1,9 @@
 using System.Net;
 using System.Net.Http.Json;
-using Outfitly.Application;
-using Outfitly.Domain;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Outfitly.Application;
+using Outfitly.Domain;
 
 namespace Outfitly.Tests.Api;
 

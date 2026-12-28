@@ -1,6 +1,6 @@
-using Microsoft.AspNetCore.DataProtection;
 using System.Security.Cryptography;
 using System.Text;
+using Microsoft.AspNetCore.DataProtection;
 using Outfitly.Application.Authentication;
 using Outfitly.Infrastructure.Authentication;
 

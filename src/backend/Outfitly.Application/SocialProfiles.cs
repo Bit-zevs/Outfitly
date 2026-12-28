@@ -1,5 +1,5 @@
-using Outfitly.Domain;
 using Outfitly.Application.Authentication;
+using Outfitly.Domain;
 namespace Outfitly.Application;
 
 public sealed record PublicProfile(Guid Id, string DisplayName, string Username, string? AvatarUrl,

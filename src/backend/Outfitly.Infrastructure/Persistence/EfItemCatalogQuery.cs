@@ -1,6 +1,6 @@
-using Outfitly.Domain;
 using Microsoft.EntityFrameworkCore;
 using Outfitly.Application;
+using Outfitly.Domain;
 
 namespace Outfitly.Infrastructure.Persistence;
 

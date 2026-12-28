@@ -1,6 +1,6 @@
+using System.Buffers.Binary;
 using Outfitly.Application;
 using SkiaSharp;
-using System.Buffers.Binary;
 
 namespace Outfitly.Infrastructure.Photos;
 
