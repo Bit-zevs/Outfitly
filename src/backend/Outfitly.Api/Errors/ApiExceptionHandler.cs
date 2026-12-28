@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
-using Outfitly.Domain;
 using Outfitly.Application;
 using Outfitly.Application.Authentication;
+using Outfitly.Domain;
 
 namespace Outfitly.Api.Errors;
 

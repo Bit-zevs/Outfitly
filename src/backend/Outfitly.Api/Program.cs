@@ -1,17 +1,17 @@
-using Outfitly.Application;
-using Outfitly.Infrastructure;
-using Outfitly.Api.Authentication;
-using Outfitly.Api.Endpoints;
-using Outfitly.Api.Errors;
+using System.Net;
+using System.Text.Json.Serialization;
+using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.RateLimiting;
-using System.Net;
-using System.Threading.RateLimiting;
-using Outfitly.Application.Authentication;
-using System.Text.Json.Serialization;
+using Outfitly.Api.Authentication;
 using Outfitly.Api.Contracts;
+using Outfitly.Api.Endpoints;
+using Outfitly.Api.Errors;
+using Outfitly.Application;
+using Outfitly.Application.Authentication;
+using Outfitly.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 

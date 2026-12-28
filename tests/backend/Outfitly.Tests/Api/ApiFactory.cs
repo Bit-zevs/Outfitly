@@ -1,7 +1,7 @@
-using System.Security.Claims;
 using System.Net.Http.Json;
-using System.Text.Json;
+using System.Security.Claims;
 using System.Text.Encodings.Web;
+using System.Text.Json;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -13,8 +13,8 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
-using Outfitly.Domain;
 using Outfitly.Application.Authentication;
+using Outfitly.Domain;
 using Outfitly.Infrastructure.Persistence;
 
 namespace Outfitly.Tests.Api;

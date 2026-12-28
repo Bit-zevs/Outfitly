@@ -1,8 +1,8 @@
 using Microsoft.EntityFrameworkCore;
-using Outfitly.Domain;
+using Npgsql;
 using Outfitly.Application;
 using Outfitly.Application.Authentication;
-using Npgsql;
+using Outfitly.Domain;
 
 namespace Outfitly.Infrastructure.Persistence;
 

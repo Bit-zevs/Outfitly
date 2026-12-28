@@ -1,9 +1,9 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Outfitly.Application;
-using Outfitly.Infrastructure.Persistence;
 using Outfitly.Application.Authentication;
 using Outfitly.Infrastructure.Authentication;
+using Outfitly.Infrastructure.Persistence;
 
 namespace Outfitly.Infrastructure;
 

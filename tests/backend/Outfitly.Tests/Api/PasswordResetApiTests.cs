@@ -3,8 +3,8 @@ using System.Net.Http.Json;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Outfitly.Application.Authentication;
-using Outfitly.Infrastructure.Persistence;
 using Outfitly.Infrastructure.Authentication;
+using Outfitly.Infrastructure.Persistence;
 
 namespace Outfitly.Tests.Api;
 

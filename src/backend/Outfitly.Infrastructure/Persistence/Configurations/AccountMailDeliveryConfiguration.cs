@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Outfitly.Infrastructure.Authentication;
 using Outfitly.Application.Authentication;
+using Outfitly.Infrastructure.Authentication;
 
 namespace Outfitly.Infrastructure.Persistence.Configurations;
 

@@ -2,8 +2,8 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Outfitly.Application.Authentication;
-using static Outfitly.Tests.Infrastructure.EmailConfirmationPersistenceTests;
 using static Outfitly.Tests.Infrastructure.AccountSettingsPersistenceTests;
+using static Outfitly.Tests.Infrastructure.EmailConfirmationPersistenceTests;
 
 namespace Outfitly.Tests.Infrastructure;
 

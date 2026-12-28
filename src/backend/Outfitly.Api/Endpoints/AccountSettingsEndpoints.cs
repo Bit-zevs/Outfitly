@@ -1,9 +1,9 @@
 using System.Text.Json;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Outfitly.Api.Authentication;
 using Outfitly.Application;
 using Outfitly.Application.Authentication;
-using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Authentication.Cookies;
 
 namespace Outfitly.Api.Endpoints;
 

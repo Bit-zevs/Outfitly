@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
-using Outfitly.Application;
 using Outfitly.Api.Authentication;
+using Outfitly.Application;
 namespace Outfitly.Api.Endpoints;
 public static class SupportEndpoints
 {

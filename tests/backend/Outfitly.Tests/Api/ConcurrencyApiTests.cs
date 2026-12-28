@@ -1,11 +1,11 @@
 using System.Net;
 using System.Net.Http.Json;
+using System.Text.Json;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.DependencyInjection;
 using Outfitly.Application;
 using Outfitly.Domain;
 using Outfitly.Infrastructure.Persistence;
-using System.Text.Json;
 
 namespace Outfitly.Tests.Api;
 

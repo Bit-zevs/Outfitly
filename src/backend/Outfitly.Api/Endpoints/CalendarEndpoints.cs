@@ -1,7 +1,7 @@
 using System.Globalization;
-using Outfitly.Application;
 using Outfitly.Api.Authentication;
 using Outfitly.Api.Contracts;
+using Outfitly.Application;
 namespace Outfitly.Api.Endpoints;
 public static class CalendarEndpoints
 {
